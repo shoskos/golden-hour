@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Golden Hour NYC</title>
+<meta name="description" content="See where direct sunlight falls in New York City at any minute of any day. Tap a spot to find out when it gets sun.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff6e3">
+<meta property="og:title" content="Golden Hour NYC">
+<meta property="og:description" content="See where direct sunlight falls in New York City at any minute of any day.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="map" aria-label="Map of New York City sunlight. Tap a spot to see when it gets direct sun."></div>
+
+<header>
+  <h1>Golden Hour</h1>
+  <form id="search" role="search" autocomplete="off">
+    <input id="q" type="search" placeholder="Find an address or park" aria-label="Find an address or park in New York City" aria-controls="results">
+    <ul id="results" hidden></ul>
+  </form>
+  <div id="bars">
+    <button id="barson" aria-pressed="true">Bars</button>
+    <button id="barlist" disabled>Outdoor seats</button>
+  </div>
+</header>
+
+<p id="status" role="status" hidden></p>
+
+<section id="spot" aria-live="polite" hidden>
+  <button id="close" aria-label="Clear this spot">×</button>
+  <h2 id="spotname">This spot</h2>
+  <p id="spotnow"></p>
+  <p id="spotday"></p>
+  <p id="spotbar" hidden></p>
+</section>
+
+<section id="panel" aria-label="Time">
+  <div class="row">
+    <div class="when"><output id="clock" for="time">--:--</output><span id="where"></span></div>
+    <div class="acts">
+      <button id="play" aria-pressed="false">Play</button>
+      <button id="now">Now</button>
+      <button id="golden" class="main">Golden hour</button>
+      <input id="date" type="date" aria-label="Date">
+      <button id="share">Copy link</button>
+    </div>
+  </div>
+  <div class="track">
+    <div id="strip" aria-hidden="true"></div>
+    <input id="time" type="range" step="1" aria-label="Time of day">
+  </div>
+  <div class="ends"><span id="rise"></span><span id="gold"></span><span id="set"></span></div>
+</section>
+<noscript>This map needs JavaScript.</noscript>
+<script src="vendor/maplibre-gl.js"></script>
+<script src="vendor/geo.js"></script>
+<script src="geo-common.js"></script>
+<script src="worker.js"></script>
+<script src="light.js"></script>
+<script src="bars.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
